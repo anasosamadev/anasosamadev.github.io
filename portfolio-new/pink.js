@@ -32,35 +32,75 @@
     + '.hero-visual .hero-scr{display:none!important}'
     + '.hero-visual .canvas-number{display:none}'
     + '.pf-team{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--acid);font-size:13px;line-height:1}'
-    + '.pf-team::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acid);display:block}';
+    + '.pf-team::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acid);display:block}'
+    + '.section-label span{color:' + PINK.acid + '!important}'
+    + '.section-label div{background:' + PINK.acid + '!important;opacity:1}'
+    + '.section-head h2 b,.hero-text h1 b{color:' + PINK.acid + '!important}'
+    + 'article.project{background:#fff4f9!important}'
+    + '.project-type{color:#a8708f!important}'
+    + '.project-tags span{color:#2b0d1d!important;border-color:#e7b6d2!important;background:#fff!important}';
 
   var S = {
     ar: {
       title: 'بورتفوليو تصميم',
       eyebrow: 'بورتفوليو تصميم',
       lede: 'تصميمات ناعمة بأفكار جريئة، بهوية وردي وموف. مختارة من أحدث شغلي.',
-      team: 'من ضمن تيم مصمم يبقى مبرمج',
+      team: 'من ضمن تيم لمسة',
       work: 'الشغل',
       workSub: 'تصميمين.',
+      h1a: 'تصميم بعين.',
+      h1b: 'وشغل بإتقان.',
       type: 'تصميم إعلاني',
+      cat: 'تصميم جرافيك',
+      tag1: 'حملة إعلانية',
+      tag2: 'سوشيال ميديا',
       footLabel: 'شغل مختار',
-      footer: '© من ضمن تيم مصمم يبقى مبرمج'
+      footer: '© من ضمن تيم لمسة'
     },
     en: {
       title: 'Design portfolio',
       eyebrow: 'DESIGN PORTFOLIO',
       lede: 'Soft design, bold ideas, in a pink and lilac identity. Selected recent work.',
-      team: 'Part of the Mosamem Yeb2a Mobarmeg team',
+      team: 'Part of the Lamsa team',
       work: 'Work',
       workSub: 'Two designs.',
+      h1a: 'Design by eye.',
+      h1b: 'Detail by hand.',
       type: 'Advertising design',
+      cat: 'Graphic design',
+      tag1: 'Campaign',
+      tag2: 'Social media',
       footLabel: 'Selected work',
-      footer: '© Part of the Mosamem Yeb2a Mobarmeg team'
+      footer: '© Part of the Lamsa team'
     }
   };
 
   function isEn() {
-    return (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+    var q = (location.search + location.hash).toLowerCase();
+    if (q.indexOf('lang=en') > -1) return true;
+    if (q.indexOf('lang=ar') > -1) return false;
+    var l = (document.documentElement.lang || '').toLowerCase();
+    if (l) return l.indexOf('en') === 0;
+    return false;
+  }
+
+  /* the headline is two lines in the original design */
+  function setLines(h1, a, b) {
+    if (!h1) return;
+    var units = [];
+    (function walk(n) {
+      Array.prototype.forEach.call(n.childNodes, function (c) {
+        if (c.nodeType === 3 && c.textContent.trim()) units.push(c);
+        else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    })(h1);
+    if (units.length >= 2) { units[0].textContent = a; units[1].textContent = b; }
+    else if (units.length === 1) {
+      h1.innerHTML = '';
+      h1.appendChild(document.createTextNode(a));
+      h1.appendChild(document.createElement('br'));
+      h1.appendChild(document.createTextNode(b));
+    }
   }
 
   function style() {
@@ -120,7 +160,7 @@
       var noEl = card.querySelector('.project-no');
       if (noEl) noEl.textContent = w.no;
       var type = card.querySelector('.project-type');
-      if (type) type.textContent = t.type;
+      if (type) type.textContent = t.cat;
       var h3btn = card.querySelector('h3 button');
       if (h3btn) {
         var span = document.createElement('span');
@@ -131,8 +171,8 @@
       var tags = card.querySelector('.project-tags');
       if (tags) {
         while (tags.firstChild) tags.removeChild(tags.firstChild);
-        var t1 = document.createElement('span'); t1.textContent = isEn() ? 'Graphic design' : 'Graphic design';
-        var t2 = document.createElement('span'); t2.textContent = isEn() ? 'Campaign' : 'Campaign';
+        var t1 = document.createElement('span'); t1.textContent = t.tag1;
+        var t2 = document.createElement('span'); t2.textContent = t.tag2;
         tags.appendChild(t1); tags.appendChild(t2);
       }
       kill(card.querySelector('.outlink'));
@@ -188,6 +228,24 @@
     if (footStrong) footStrong.textContent = t.type;
     kill(document.querySelector('.visual-foot .round'));
 
+    /* headline: design only, no programming claim */
+    setLines(document.querySelector('.hero-text h1'), t.h1a, t.h1b);
+
+    /* stripe wording: drop development / games & web */
+    var st = document.querySelector('.stripe-inner');
+    if (st) {
+      var rep = { 'DEVELOPMENT': 'ART DIRECTION', 'GAMES & WEB': 'BRAND DESIGN' };
+      (function walk(n) {
+        Array.prototype.forEach.call(n.childNodes, function (c) {
+          if (c.nodeType === 3) {
+            var v = c.textContent;
+            Object.keys(rep).forEach(function (k) { if (v.indexOf(k) > -1) v = v.split(k).join(rep[k]); });
+            if (v !== c.textContent) c.textContent = v;
+          } else if (c.nodeType === 1) walk(c);
+        });
+      })(st);
+    }
+
     /* team line under the headline */
     var heroText = document.querySelector('.hero-text');
     if (heroText && !heroText.querySelector('.pf-team')) {
@@ -226,12 +284,8 @@
       }
     });
 
-    /* direct #archive links land on the work */
-    if ((location.hash || '').toLowerCase() === '#archive') {
-      history.replaceState(null, '', location.pathname + location.search + '#work');
-      var w2 = document.querySelector('#work');
-      if (w2) w2.scrollIntoView();
-    }
+    /* direct #archive links land on the work (handled again below, after render) */
+    pfArchiveFix();
 
     /* renumber the remaining sections */
     var n = 0;
@@ -245,6 +299,21 @@
     var foot = document.querySelector('footer .foot span');
     if (foot) foot.textContent = t.footer;
   }
+
+
+  /* old links pointed at #archive / #gallery / #about: land on the work instead */
+  function pfArchiveFix() {
+    var h = (location.hash || '').toLowerCase();
+    if (h !== '#archive' && h !== '#gallery' && h !== '#about' && h !== '#certificates') return;
+    var w = document.querySelector('#work');
+    if (!w) return;
+    try { history.replaceState(null, '', location.pathname + location.search + '#work'); } catch (e) {}
+    var y = w.getBoundingClientRect().top + (window.pageYOffset || 0) - 70;
+    window.scrollTo(0, y < 0 ? 0 : y);
+  }
+  pfArchiveFix();
+  window.addEventListener('hashchange', pfArchiveFix);
+  [250, 700, 1500, 3000].forEach(function (d) { setTimeout(pfArchiveFix, d); });
 
   var tries = 0;
   var timer = setInterval(function () {

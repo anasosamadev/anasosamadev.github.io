@@ -45,23 +45,23 @@
       title: 'بورتفوليو تصميم',
       eyebrow: 'بورتفوليو تصميم',
       lede: 'تصميمات ناعمة بأفكار جريئة، بهوية وردي وموف. مختارة من أحدث شغلي.',
-      team: 'من ضمن تيم لمسة',
+      team: 'من ضمن تيم مصمم يبقى مبرمج',
       work: 'الشغل',
       workSub: 'تصميمين.',
-      h1a: 'تصميم بعين.',
-      h1b: 'وشغل بإتقان.',
+      h1a: 'مصمم يبقى',
+      h1b: 'لمسة',
       type: 'تصميم إعلاني',
       cat: 'تصميم جرافيك',
       tag1: 'حملة إعلانية',
       tag2: 'سوشيال ميديا',
       footLabel: 'شغل مختار',
-      footer: '© من ضمن تيم لمسة'
+      footer: '© من ضمن تيم مصمم يبقى مبرمج'
     },
     en: {
       title: 'Design portfolio',
       eyebrow: 'DESIGN PORTFOLIO',
       lede: 'Soft design, bold ideas, in a pink and lilac identity. Selected recent work.',
-      team: 'Part of the Lamsa team',
+      team: 'Part of the Mosamem Yeb2a Mobarmeg team',
       work: 'Work',
       workSub: 'Two designs.',
       h1a: 'Design by eye.',
@@ -71,7 +71,7 @@
       tag1: 'Campaign',
       tag2: 'Social media',
       footLabel: 'Selected work',
-      footer: '© Part of the Lamsa team'
+      footer: '© Part of the Mosamem Yeb2a Mobarmeg team'
     }
   };
 
